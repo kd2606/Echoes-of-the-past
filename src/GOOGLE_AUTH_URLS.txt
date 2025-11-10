@@ -1,0 +1,102 @@
+═══════════════════════════════════════════════════════════════
+   GOOGLE OAUTH - EXACT URLS TO USE (Copy & Paste Ready)
+═══════════════════════════════════════════════════════════════
+
+📌 YOUR PROJECT DETAILS:
+   Supabase Project ID: msmjilfbigaihtixijns
+   Production Domain:   https://echoesofthepast.figma.site
+
+═══════════════════════════════════════════════════════════════
+
+🔧 FOR GOOGLE CLOUD CONSOLE:
+   (APIs & Services → Credentials → Create OAuth Client ID)
+
+   Application Type:
+   ✓ Web application
+
+   Name:
+   ✓ Echoes of the Past
+
+   Authorized JavaScript origins (add both):
+   ✓ https://msmjilfbigaihtixijns.supabase.co
+   ✓ https://echoesofthepast.figma.site
+
+   Authorized redirect URIs (CRITICAL - must be exact):
+   ✓ https://msmjilfbigaihtixijns.supabase.co/auth/v1/callback
+
+═══════════════════════════════════════════════════════════════
+
+📋 AFTER CREATING OAUTH CLIENT:
+
+   You will receive:
+   • Client ID (ends with .apps.googleusercontent.com)
+   • Client Secret (random string)
+
+   Copy both of these!
+
+═══════════════════════════════════════════════════════════════
+
+🔑 FOR SUPABASE DASHBOARD:
+   (Authentication → Providers → Google)
+
+   1. Toggle "Enable Sign in with Google" to ON
+   2. Paste Client ID in "Authorized Client IDs" field
+   3. Paste Client Secret in "Client Secret" field
+   4. Click Save
+   5. Wait 1-2 minutes
+
+═══════════════════════════════════════════════════════════════
+
+✅ VERIFICATION:
+
+   Test URL: https://echoesofthepast.figma.site
+   
+   Expected Flow:
+   1. Click "Sign in with Google" button
+   2. Redirect to accounts.google.com
+   3. Select Google account
+   4. Redirect back to echoesofthepast.figma.site
+   5. User logged in with verified status
+
+═══════════════════════════════════════════════════════════════
+
+📚 DETAILED GUIDES:
+
+   Quick Start:   /GOOGLE_OAUTH_QUICK_START.md
+   Full Guide:    /GOOGLE_OAUTH_SETUP.md
+   Integration:   /GOOGLE_OAUTH_INTEGRATION_COMPLETE.md
+   All Auth:      /AUTHENTICATION_STATUS.md
+
+═══════════════════════════════════════════════════════════════
+
+⚠️ IMPORTANT NOTES:
+
+   • URLs must be EXACTLY as shown (no typos!)
+   • Include the https:// prefix
+   • No trailing slashes
+   • Case-sensitive
+   • Wait 1-2 minutes after saving in both dashboards
+   • Clear browser cache if issues persist
+
+═══════════════════════════════════════════════════════════════
+
+🎯 TROUBLESHOOTING:
+
+   Error: "provider is not enabled"
+   → Enable Google in Supabase Dashboard
+
+   Error: "redirect_uri_mismatch"
+   → Check redirect URI is exactly:
+     https://msmjilfbigaihtixijns.supabase.co/auth/v1/callback
+
+   Button does nothing:
+   → Check browser console (F12) for errors
+   → Verify pop-ups are not blocked
+
+═══════════════════════════════════════════════════════════════
+
+✨ SETUP TIME: 10-15 minutes
+💰 COST: Free
+🎓 DIFFICULTY: Easy (just copy-paste!)
+
+═══════════════════════════════════════════════════════════════

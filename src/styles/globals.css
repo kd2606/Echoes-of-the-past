@@ -1,0 +1,199 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  --background: #fefdfb;
+  --foreground: #1a1410;
+  --card: #ffffff;
+  --card-foreground: #1a1410;
+  --popover: oklch(1 0 0);
+  --popover-foreground: #1a1410;
+  --primary: #1e3a5f;
+  --primary-foreground: #ffffff;
+  --secondary: #fff5eb;
+  --secondary-foreground: #1a1410;
+  --muted: #f5f1ed;
+  --muted-foreground: #6b5d52;
+  --accent: #ff8533;
+  --accent-foreground: #ffffff;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(139, 114, 89, 0.2);
+  --input: transparent;
+  --input-background: #f5f1ed;
+  --switch-background: #cbced4;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #ff8533;
+  --chart-1: #ff8533;
+  --chart-2: #1e3a5f;
+  --chart-3: #d4af37;
+  --chart-4: #8b7259;
+  --chart-5: #c9821f;
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: #1e3a5f;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+  --temple-saffron: #ff8533;
+  --temple-deep-blue: #1e3a5f;
+  --temple-gold: #d4af37;
+  --temple-earth: #8b7259;
+  --temple-stone: #f5f1ed;
+}
+
+.dark {
+  --background: #0f1419;
+  --foreground: #e8e1d7;
+  --card: #1a1f26;
+  --card-foreground: #e8e1d7;
+  --popover: #1a1f26;
+  --popover-foreground: #e8e1d7;
+  --primary: #ffa860;
+  --primary-foreground: #1a1410;
+  --secondary: #2a3241;
+  --secondary-foreground: #e8e1d7;
+  --muted: #2a3241;
+  --muted-foreground: #9a8d7f;
+  --accent: #ff8533;
+  --accent-foreground: #ffffff;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(232, 225, 215, 0.15);
+  --input: transparent;
+  --input-background: #2a3241;
+  --switch-background: #3a4352;
+  --ring: #ff8533;
+  --chart-1: #ff8533;
+  --chart-2: #5d8cb8;
+  --chart-3: #d4af37;
+  --chart-4: #9a8d7f;
+  --chart-5: #ffa860;
+  --sidebar: #1a1f26;
+  --sidebar-foreground: #e8e1d7;
+  --sidebar-primary: #5d8cb8;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #2a3241;
+  --sidebar-accent-foreground: #e8e1d7;
+  --sidebar-border: rgba(232, 225, 215, 0.15);
+  --sidebar-ring: #ff8533;
+  --temple-saffron: #ff8533;
+  --temple-deep-blue: #5d8cb8;
+  --temple-gold: #d4af37;
+  --temple-earth: #9a8d7f;
+  --temple-stone: #2a3241;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/**
+ * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h4 {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    p {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+
+    label {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    button {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    input {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
