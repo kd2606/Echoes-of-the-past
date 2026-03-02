@@ -40,7 +40,7 @@ export function HiddenGemDetail({ location, onBack }: HiddenGemDetailProps) {
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
-        
+
         <div className="absolute bottom-0 left-0 right-0 p-8 md:p-12">
           <div className="container mx-auto">
             <motion.div
@@ -335,7 +335,14 @@ export function HiddenGemDetail({ location, onBack }: HiddenGemDetailProps) {
                     <p className="text-sm text-muted-foreground mb-4">
                       This hidden gem is waiting to be discovered. Plan your trip and experience the wonder of India's heritage treasures.
                     </p>
-                    <Button variant="outline" className="w-full border-2 border-[hsl(var(--temple-gold))] text-[hsl(var(--temple-gold))] hover:bg-[hsl(var(--temple-gold))] hover:text-white">
+                    <Button
+                      variant="outline"
+                      className="w-full border-2 border-[hsl(var(--temple-gold))] text-[hsl(var(--temple-gold))] hover:bg-[hsl(var(--temple-gold))] hover:text-white"
+                      onClick={() => {
+                        const query = encodeURIComponent(`${location.name} ${location.location}`);
+                        window.open(`https://www.google.com/maps/search/?api=1&query=${query}`, '_blank');
+                      }}
+                    >
                       Get Directions
                     </Button>
                   </CardContent>

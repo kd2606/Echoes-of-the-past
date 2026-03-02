@@ -1,10 +1,4 @@
-import image_283ffb3b796c21e904d2d1277836844aa0889a72 from 'figma:asset/283ffb3b796c21e904d2d1277836844aa0889a72.png';
-import image_c01b3c073b75b9e51ed24d55ccf108e3b2e78a22 from 'figma:asset/c01b3c073b75b9e51ed24d55ccf108e3b2e78a22.png';
-import image_b76aa9bf5bda213124d404bd522a654ce5677725 from 'figma:asset/b76aa9bf5bda213124d404bd522a654ce5677725.png';
-import image_7b252c7047615854bf9909541c45830837f86455 from 'figma:asset/7b252c7047615854bf9909541c45830837f86455.png';
-import image_7a20a02878bdabebd6ee472ab5f796761d45bf71 from 'figma:asset/7a20a02878bdabebd6ee472ab5f796761d45bf71.png';
-import image_0494ea2ea40a64e696f0d26cb433fcb20be790c8 from 'figma:asset/0494ea2ea40a64e696f0d26cb433fcb20be790c8.png';
-import image_55bfd3c3460aa9a8417b802327090a650262252e from 'figma:asset/55bfd3c3460aa9a8417b802327090a650262252e.png';
+
 export interface Temple {
   id: number;
   name: string;
@@ -135,7 +129,7 @@ export const templeData: Temple[] = [
     locationCity: 'Thanjavur, Tamil Nadu',
     era: '11th Century',
     style: 'Dravidian',
-    image: image_7b252c7047615854bf9909541c45830837f86455,
+    image: 'https://images.unsplash.com/photo-1621847467512-42173f273db0?auto=format&fit=crop&q=80&w=1080',
     funFact: 'The shadow of its dome never falls on the ground at noon!',
     region: 'South',
     builtIn: '11th Century (1010 CE)',
@@ -168,7 +162,7 @@ export const templeData: Temple[] = [
     locationCity: 'Aurangabad, Maharashtra',
     era: '8th Century',
     style: 'Rock-Cut',
-    image: image_283ffb3b796c21e904d2d1277836844aa0889a72,
+    image: 'https://images.unsplash.com/photo-1692173516668-3823f9bf91de?auto=format&fit=crop&q=80&w=1080',
     funFact: 'Carved from a single rock, the Kailasa temple took 100 years to complete!',
     region: 'West',
     builtIn: '8th Century (c. 760 CE)',
@@ -267,7 +261,7 @@ export const templeData: Temple[] = [
     locationCity: 'Hampi, Karnataka',
     era: '7th Century',
     style: 'Dravidian',
-    image: image_7a20a02878bdabebd6ee472ab5f796761d45bf71,
+    image: 'https://images.unsplash.com/photo-1620025178619-3c3294eece42?auto=format&fit=crop&q=80&w=1080',
     funFact: 'Part of Hampi, the lost city of the Vijayanagara Empire!',
     region: 'South',
     builtIn: '7th Century (major expansion 14th-15th century)',
@@ -300,7 +294,7 @@ export const templeData: Temple[] = [
     locationCity: 'Aurangabad, Maharashtra',
     era: '2nd Century BCE',
     style: 'Rock-Cut Buddhist',
-    image: image_c01b3c073b75b9e51ed24d55ccf108e3b2e78a22,
+    image: 'https://images.unsplash.com/photo-1601224285863-71a337c7621c?auto=format&fit=crop&q=80&w=1080',
     funFact: 'Ancient Buddhist paintings and frescoes preserved for over 2000 years!',
     region: 'West',
     builtIn: '2nd Century BCE - 6th Century CE',
@@ -333,7 +327,7 @@ export const templeData: Temple[] = [
     locationCity: 'Varanasi, Uttar Pradesh',
     era: '18th Century',
     style: 'North Indian Temple Style',
-    image: image_55bfd3c3460aa9a8417b802327090a650262252e,
+    image: 'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&q=80&w=1080',
     funFact: 'The temple has been destroyed and rebuilt multiple times throughout history!',
     region: 'North',
     builtIn: '18th Century (current structure 1780)',
@@ -345,7 +339,7 @@ export const templeData: Temple[] = [
       {
         title: 'Golden Spires',
         description: 'The temple spires are plated with approximately 800 kg of gold, donated by Maharaja Ranjit Singh in 1839.',
-        image: image_55bfd3c3460aa9a8417b802327090a650262252e
+        image: 'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&q=80&w=800'
       },
       {
         title: 'Jyotirlinga',
@@ -366,7 +360,7 @@ export const templeData: Temple[] = [
     locationCity: 'Bhubaneswar, Odisha',
     era: '11th Century',
     style: 'Kalinga',
-    image: image_0494ea2ea40a64e696f0d26cb433fcb20be790c8,
+    image: 'https://images.unsplash.com/photo-1685350414705-010df04ddfa0?auto=format&fit=crop&q=80&w=1080',
     funFact: 'The 180-foot tower dominates the skyline of Bhubaneswar!',
     region: 'East',
     builtIn: '11th Century (c. 1090 CE)',
@@ -399,7 +393,7 @@ export const templeData: Temple[] = [
     locationCity: 'Thiruvananthapuram, Kerala',
     era: '8th Century (rebuilt 18th)',
     style: 'Dravidian',
-    image: image_b76aa9bf5bda213124d404bd522a654ce5677725,
+    image: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&q=80&w=1080',
     funFact: 'The richest temple in the world with hidden treasure vaults!',
     region: 'South',
     builtIn: '8th Century (rebuilt 18th century)',

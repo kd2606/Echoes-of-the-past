@@ -1,20 +1,23 @@
 import { createContext, useContext, useState, ReactNode, useEffect } from 'react';
-import { createClient } from '../utils/supabase/client';
-import { 
-  PRODUCTION_DOMAIN, 
-  getAuthOptions, 
-  getOAuthOptions, 
-  getPasswordResetOptions, 
-  getResendOptions 
-} from '../utils/supabase/config';
-import type { User as SupabaseUser } from '@supabase/supabase-js';
+import {
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signOut,
+  sendEmailVerification,
+  sendPasswordResetEmail,
+  GoogleAuthProvider,
+  signInWithPopup,
+  User as FirebaseUser
+} from 'firebase/auth';
+import { auth } from '../utils/firebase/config';
 import { demoAuth } from '../utils/demoAuth';
 import { toast } from 'sonner';
 
-// Check if we're in demo mode (Supabase not configured or explicitly enabled)
+// Check if we're in demo mode (Firebase not configured or explicitly enabled)
 const isDemoMode = () => {
   const urlParams = new URLSearchParams(window.location.search);
-  return urlParams.get('demo') === 'true' || !import.meta.env.VITE_SUPABASE_URL;
+  return urlParams.get('demo') === 'true' || !import.meta.env.VITE_FIREBASE_API_KEY;
 };
 
 interface User {
@@ -39,8 +42,6 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-const supabase = createClient();
-
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -48,21 +49,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // Load user session on mount
   useEffect(() => {
-    const loadSession = async () => {
-      try {
-        // Try Supabase first, fall back to demo mode on error
-        try {
-          const { data: { session } } = await supabase.auth.getSession();
-          if (session?.user) {
-            await updateUserState(session.user);
-            setIsLoading(false);
-            return;
-          }
-        } catch (supabaseError) {
-          console.log('Supabase auth unavailable, checking demo mode...');
-        }
+    // Listen for auth changes
+    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+      console.log('Auth state changed:', firebaseUser);
 
-        // Check for demo mode session
+      if (firebaseUser) {
+        await updateUserState(firebaseUser);
+      } else {
+        // Checking demo mode session if Firebase is not logged in / not working
         const demoSession = demoAuth.getSession();
         if (demoSession) {
           setUser({
@@ -72,91 +66,79 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             isVerified: demoSession.isVerified,
           });
           setIsAuthenticated(true);
+        } else {
+          setUser(null);
+          setIsAuthenticated(false);
         }
-      } catch (error) {
-        console.error('Error loading session:', error);
-      } finally {
-        setIsLoading(false);
       }
-    };
-
-    loadSession();
-
-    // Listen for auth changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
-      console.log('Auth state changed:', event);
-      
-      if (session?.user) {
-        await updateUserState(session.user);
-        
-        // Show welcome message for Google OAuth sign-ins
-        if (event === 'SIGNED_IN' && session.user.app_metadata?.provider === 'google') {
-          toast.success('Welcome! You have successfully signed in with Google.');
-        }
+      setIsLoading(false);
+    }, (error) => {
+      console.error('Firebase Auth error:', error);
+      // Fallback to demo session
+      const demoSession = demoAuth.getSession();
+      if (demoSession) {
+        setUser({
+          id: demoSession.id,
+          name: demoSession.name,
+          email: demoSession.email,
+          isVerified: demoSession.isVerified,
+        });
+        setIsAuthenticated(true);
       } else {
         setUser(null);
         setIsAuthenticated(false);
       }
+      setIsLoading(false);
     });
 
     return () => {
-      subscription.unsubscribe();
+      unsubscribe();
     };
   }, []);
 
-  const updateUserState = async (supabaseUser: SupabaseUser) => {
+  const updateUserState = async (firebaseUser: FirebaseUser) => {
     // Get user metadata
-    const name = supabaseUser.user_metadata?.name || supabaseUser.email?.split('@')[0] || 'User';
-    
+    const name = firebaseUser.displayName || firebaseUser.email?.split('@')[0] || 'User';
+
     const userData: User = {
-      id: supabaseUser.id,
+      id: firebaseUser.uid,
       name,
-      email: supabaseUser.email || '',
-      isVerified: !!supabaseUser.email_confirmed_at,
+      email: firebaseUser.email || '',
+      isVerified: firebaseUser.emailVerified,
     };
-    
+
     setUser(userData);
     setIsAuthenticated(true);
   };
 
   const login = async (email: string, password: string): Promise<boolean> => {
     try {
-      // Try Supabase auth first
+      // Try Firebase auth first
       try {
-        const { data, error } = await supabase.auth.signInWithPassword({
-          email,
-          password,
-        });
-
-        if (error) {
-          // If it's an invalid credentials error, try demo mode
-          if (error.message.includes('Invalid login credentials')) {
-            console.log('Supabase login failed, trying demo mode...');
-            const demoUser = await demoAuth.login(email, password);
-            if (demoUser) {
-              setUser({
-                id: demoUser.id,
-                name: demoUser.name,
-                email: demoUser.email,
-                isVerified: demoUser.isVerified,
-              });
-              setIsAuthenticated(true);
-              return true;
-            }
-            throw new Error('Invalid email or password. Try demo@echoes.com / demo1234 or sign up for a new account.');
-          }
-          throw new Error(error.message);
-        }
-
-        if (data.user) {
-          await updateUserState(data.user);
+        const userCredential = await signInWithEmailAndPassword(auth, email, password);
+        if (userCredential.user) {
+          await updateUserState(userCredential.user);
           return true;
         }
-
         return false;
-      } catch (supabaseError: any) {
-        // If Supabase is completely unavailable, fall back to demo mode
-        console.log('Supabase unavailable, using demo mode...');
+      } catch (firebaseError: any) {
+        // If it's an invalid credentials error, try demo mode
+        if (firebaseError.code === 'auth/invalid-credential' || firebaseError.code === 'auth/wrong-password' || firebaseError.code === 'auth/user-not-found') {
+          console.log('Firebase login failed, trying demo mode...');
+          const demoUser = await demoAuth.login(email, password);
+          if (demoUser) {
+            setUser({
+              id: demoUser.id,
+              name: demoUser.name,
+              email: demoUser.email,
+              isVerified: demoUser.isVerified,
+            });
+            setIsAuthenticated(true);
+            return true;
+          }
+        }
+        // If completely unavailable or another error, we try demo mode
+        console.log('Firebase unavailable or error, using demo mode...');
         const demoUser = await demoAuth.login(email, password);
         if (demoUser) {
           setUser({
@@ -178,45 +160,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signup = async (name: string, email: string, password: string): Promise<boolean> => {
     try {
-      // Try Supabase first
+      // Try Firebase first
       try {
-        const { data, error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: {
-            data: {
-              name,
-            },
-            ...getAuthOptions(),
-          },
-        });
-
-        if (error) {
-          // If Supabase fails, fall back to demo mode
-          console.log('Supabase signup failed, trying demo mode...');
-          const demoUser = await demoAuth.signup(name, email, password);
-          if (demoUser) {
-            setUser({
-              id: demoUser.id,
-              name: demoUser.name,
-              email: demoUser.email,
-              isVerified: demoUser.isVerified,
-            });
-            setIsAuthenticated(true);
-            return true;
-          }
-          throw new Error(error.message);
-        }
-
-        if (data.user) {
-          await updateUserState(data.user);
+        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+        if (userCredential.user) {
+          await updateUserState(userCredential.user);
           return true;
         }
-
         return false;
-      } catch (supabaseError: any) {
-        // If Supabase is completely unavailable, use demo mode
-        console.log('Supabase unavailable, using demo mode for signup...');
+      } catch (firebaseError: any) {
+        // If Firebase fails, fall back to demo mode
+        console.log('Firebase signup failed, trying demo mode...', firebaseError);
         const demoUser = await demoAuth.signup(name, email, password);
         if (demoUser) {
           setUser({
@@ -228,7 +182,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           setIsAuthenticated(true);
           return true;
         }
-        throw supabaseError;
+        throw new Error(firebaseError.message);
       }
     } catch (error: any) {
       console.error('Signup failed:', error);
@@ -238,8 +192,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = async () => {
     try {
-      // Clear both Supabase and demo sessions
-      await supabase.auth.signOut();
+      // Clear both Firebase and demo sessions
+      await signOut(auth);
       demoAuth.clearSession();
       setUser(null);
       setIsAuthenticated(false);
@@ -249,7 +203,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const verifyEmail = () => {
-    // This is handled automatically by Supabase when user clicks email link
+    // This is handled automatically by Firebase when user clicks email link
     // For demo mode, verify the user immediately
     if (user) {
       const demoSession = demoAuth.getSession();
@@ -257,8 +211,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         demoAuth.verifyEmail(user.id);
         setUser({ ...user, isVerified: true });
       } else {
-        // Supabase verification
-        supabase.auth.refreshSession();
+        // Firebase verification
+        if (auth.currentUser) {
+          // Re-trigger auth state or manually reload the user data
+          auth.currentUser.reload().then(() => {
+            if (auth.currentUser) updateUserState(auth.currentUser);
+          });
+        }
       }
     }
   };
@@ -268,16 +227,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (!user?.email) {
         throw new Error('No email found');
       }
-      
-      const { error } = await supabase.auth.resend({
-        type: 'signup',
-        email: user.email,
-        options: getResendOptions(),
-      });
 
-      if (error) {
-        console.error('Resend verification error:', error.message);
-        throw new Error(error.message);
+      if (auth.currentUser) {
+        await sendEmailVerification(auth.currentUser);
+      } else {
+        throw new Error('User not logged in via Firebase');
       }
     } catch (error) {
       console.error('Resend verification failed:', error);
@@ -287,12 +241,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const resetPassword = async (email: string) => {
     try {
-      const { error } = await supabase.auth.resetPasswordForEmail(email, getPasswordResetOptions());
-
-      if (error) {
-        console.error('Password reset error:', error.message);
-        throw new Error(error.message);
-      }
+      await sendPasswordResetEmail(auth, email);
     } catch (error) {
       console.error('Password reset failed:', error);
       throw error;
@@ -301,17 +250,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const loginWithGoogle = async () => {
     try {
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: 'google',
-        options: getOAuthOptions(),
-      });
+      const provider = new GoogleAuthProvider();
+      const userCredential = await signInWithPopup(auth, provider);
 
-      if (error) {
-        console.error('Google login error:', error.message);
-        throw new Error(error.message);
+      if (userCredential.user) {
+        toast.success('Welcome! You have successfully signed in with Google.');
       }
-      // Note: The OAuth flow will redirect the user to Google's login page
-      // After successful authentication, they'll be redirected back
     } catch (error) {
       console.error('Google login failed:', error);
       throw error;

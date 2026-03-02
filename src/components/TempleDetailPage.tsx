@@ -19,15 +19,15 @@ export function TempleDetailPage({ temple, onBack }: TempleDetailPageProps) {
   const [currentFeatureIndex, setCurrentFeatureIndex] = useState(0);
   const { t } = useLanguage();
   const translatedTemple = useTranslatedTemple(temple.id) || temple;
-  
+
   const nextFeature = () => {
-    setCurrentFeatureIndex((prev) => 
+    setCurrentFeatureIndex((prev) =>
       prev === translatedTemple.mustSeeFeatures.length - 1 ? 0 : prev + 1
     );
   };
 
   const prevFeature = () => {
-    setCurrentFeatureIndex((prev) => 
+    setCurrentFeatureIndex((prev) =>
       prev === 0 ? translatedTemple.mustSeeFeatures.length - 1 : prev - 1
     );
   };
@@ -72,7 +72,7 @@ export function TempleDetailPage({ temple, onBack }: TempleDetailPageProps) {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
         </div>
-        
+
         <div className="absolute bottom-0 left-0 right-0 container mx-auto px-4 pb-12">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -268,11 +268,10 @@ export function TempleDetailPage({ temple, onBack }: TempleDetailPageProps) {
                 <button
                   key={index}
                   onClick={() => setCurrentFeatureIndex(index)}
-                  className={`h-2 rounded-full transition-all ${
-                    index === currentFeatureIndex
+                  className={`h-2 rounded-full transition-all ${index === currentFeatureIndex
                       ? 'w-8 bg-accent'
                       : 'w-2 bg-muted hover:bg-muted-foreground'
-                  }`}
+                    }`}
                   aria-label={`Go to feature ${index + 1}`}
                 />
               ))}
@@ -289,33 +288,33 @@ export function TempleDetailPage({ temple, onBack }: TempleDetailPageProps) {
           viewport={{ once: true }}
           className="max-w-2xl mx-auto"
         >
-          <Card className="bg-gradient-to-br from-[hsl(var(--temple-deep-blue))] to-accent text-white overflow-hidden shadow-2xl">
+          <Card className="bg-gradient-to-br from-[hsl(var(--temple-deep-blue))]/10 to-accent/10 border-2 border-accent/20 overflow-hidden shadow-2xl">
             <CardContent className="p-8 md:p-12 text-center">
-              <h2 className="text-white mb-4">{t('detail.readyTo')} {translatedTemple.name}?</h2>
-              <p className="text-white/90 mb-8 text-lg">
+              <h2 className="text-foreground mb-4">{t('detail.readyTo')} {translatedTemple.name}?</h2>
+              <p className="text-muted-foreground mb-8 text-lg">
                 {t('detail.immerseDesc')}
               </p>
-              
+
               <div className="grid md:grid-cols-2 gap-4">
                 <Button
                   size="lg"
-                  className="bg-white text-[hsl(var(--temple-deep-blue))] hover:bg-white/90 h-14"
+                  className="bg-[hsl(var(--temple-deep-blue))] text-primary-foreground hover:bg-[hsl(var(--temple-deep-blue))]/90 h-14"
                 >
                   <Headphones className="w-5 h-5 mr-2" />
                   {t('detail.beginVR')}
                 </Button>
-                
+
                 <Button
                   size="lg"
                   variant="outline"
-                  className="border-white text-white hover:bg-white hover:text-[hsl(var(--temple-deep-blue))] h-14"
+                  className="border-[hsl(var(--temple-deep-blue))] text-[hsl(var(--temple-deep-blue))] hover:bg-[hsl(var(--temple-deep-blue))] hover:text-primary-foreground h-14"
                 >
                   <Box className="w-5 h-5 mr-2" />
                   {t('detail.explore3D')}
                 </Button>
               </div>
 
-              <p className="text-sm text-white/70 mt-6">
+              <p className="text-sm text-muted-foreground mt-6">
                 {t('detail.premiumAccess')}
               </p>
             </CardContent>
