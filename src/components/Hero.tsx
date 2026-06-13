@@ -44,11 +44,11 @@ export function Hero() {
                 <Sparkles className="w-4 h-4 text-accent" />
                 <span className="text-sm text-accent">{t('hero.subtitle')}</span>
               </div>
-              
+
               <h1 className="text-4xl md:text-5xl lg:text-6xl text-foreground mb-4">
                 {t('hero.title')}
               </h1>
-              
+
               <AnimatePresence mode="wait">
                 <motion.p
                   key={currentTemple}
@@ -105,14 +105,14 @@ export function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.6 }}
-              className="bg-white/80 backdrop-blur p-6 rounded-xl border border-border max-w-md"
+              className="bg-card/90 backdrop-blur p-6 rounded-xl border border-border max-w-md"
             >
-              <h3 className="mb-2">Stay Updated</h3>
+              <h3 className="mb-2 text-card-foreground">Stay Updated</h3>
               <p className="text-sm text-muted-foreground mb-4">
                 Get weekly temple trivia and exclusive 3D tours!
               </p>
               <div className="flex gap-2">
-                <Input placeholder="Enter your email" className="bg-white" />
+                <Input placeholder="Enter your email" className="bg-background text-foreground" />
                 <Button className="bg-[#d4af37] hover:bg-[#c9821f] text-white">Subscribe</Button>
               </div>
             </motion.div>
@@ -143,9 +143,8 @@ export function Hero() {
                       {temples.map((_, idx) => (
                         <div
                           key={idx}
-                          className={`w-2 h-2 rounded-full transition-all ${
-                            idx === currentTemple ? 'bg-white w-6' : 'bg-white/50'
-                          }`}
+                          className={`w-2 h-2 rounded-full transition-all ${idx === currentTemple ? 'bg-white w-6' : 'bg-white/50'
+                            }`}
                         />
                       ))}
                     </div>

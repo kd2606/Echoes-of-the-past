@@ -5,6 +5,7 @@ import { LanguageProvider } from './components/LanguageContext';
 import { Navigation } from './components/Navigation';
 import { VerificationBanner } from './components/VerificationBanner';
 import { Hero } from './components/Hero';
+import { AboutSection } from './components/AboutSection';
 import { TemplesDashboard } from './components/TemplesDashboard';
 import { TempleDetailPage } from './components/TempleDetailPage';
 import { HiddenGemsDashboard } from './components/HiddenGemsDashboard';
@@ -88,6 +89,7 @@ export default function App() {
                   <VRAppSection />
                   <PremiumSection />
                   <SchoolCollabs />
+                  <AboutSection />
                 </main>
                 <Footer />
               </>

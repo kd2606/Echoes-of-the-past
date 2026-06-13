@@ -327,7 +327,7 @@ export const templeData: Temple[] = [
     locationCity: 'Varanasi, Uttar Pradesh',
     era: '18th Century',
     style: 'North Indian Temple Style',
-    image: 'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&q=80&w=1080',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Ahilya_Ghat_by_the_Ganges%2C_Varanasi.jpg/1024px-Ahilya_Ghat_by_the_Ganges%2C_Varanasi.jpg',
     funFact: 'The temple has been destroyed and rebuilt multiple times throughout history!',
     region: 'North',
     builtIn: '18th Century (current structure 1780)',
@@ -339,7 +339,7 @@ export const templeData: Temple[] = [
       {
         title: 'Golden Spires',
         description: 'The temple spires are plated with approximately 800 kg of gold, donated by Maharaja Ranjit Singh in 1839.',
-        image: 'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&q=80&w=800'
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Ahilya_Ghat_by_the_Ganges%2C_Varanasi.jpg/800px-Ahilya_Ghat_by_the_Ganges%2C_Varanasi.jpg'
       },
       {
         title: 'Jyotirlinga',

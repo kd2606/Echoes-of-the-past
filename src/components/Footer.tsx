@@ -45,15 +45,18 @@ export function Footer() {
               <span className="font-medium text-white">Echoes of the Past</span>
             </div>
             <p className="text-sm text-white/80 mb-6 max-w-sm">
-              Discover India's ancient temple heritage through immersive 3D experiences, 
+              Discover India's ancient temple heritage through immersive 3D experiences,
               VR tours, and engaging stories that bring history to life.
             </p>
             <div className="space-y-2 text-sm">
-              <div className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-[var(--temple-saffron)]" />
-                <a href="mailto:hello@echoesofpast.in" className="text-white/90 hover:text-[var(--temple-saffron)] transition-colors">
-                  hello@echoesofpast.in
-                </a>
+              <div className="flex items-start gap-2">
+                <Mail className="w-4 h-4 text-[var(--temple-saffron)] flex-shrink-0 mt-1" />
+                <div className="flex flex-col">
+                  <span className="text-xs text-white/60 uppercase tracking-wider font-medium mb-0.5">Lead Developer</span>
+                  <a href="mailto:dewangankrrish50@gmail.com" className="text-white/90 hover:text-[var(--temple-saffron)] transition-colors">
+                    dewangankrrish50@gmail.com
+                  </a>
+                </div>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-[var(--temple-saffron)]" />
